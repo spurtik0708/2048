@@ -1,0 +1,13 @@
+<!doctype html><title>2048 Advanced</title><style>body{font-family:system-ui;text-align:center;background:#faf8ef}#g{display:grid;grid-template-columns:repeat(4,80px);gap:8px;justify-content:center}.c{height:80px;background:#cdc1b4;display:grid;place-items:center;font-size:28px;font-weight:800;border-radius:8px}</style>
+<h1>2048 Advanced</h1><p>Score <b id=s>0</b> · Best <b id=b>0</b></p><button onclick="init()">New</button> <button onclick="undo()">Undo</button><div id=g></div><p>Arrow keys / WASD</p>
+<script>let a,score,prev,ps;const B=()=>document.getElementById('b').textContent=localStorage.best2048||0;
+function init(){a=Array(16).fill(0);score=0;add();add();draw();B()}
+function add(){let e=a.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)a[e[Math.random()*e.length|0]]=Math.random()<.9?2:4}
+function draw(){g.innerHTML=a.map(v=>`<div class=c>${v||''}</div>`).join('');s.textContent=score;if(score>(localStorage.best2048||0)){localStorage.best2048=score;B()}}
+function undo(){if(prev){a=prev;score=ps;draw()}}
+function move(dir){prev=[...a];ps=score;let changed=false;
+ for(let r=0;r<4;r++){let idx=[0,1,2,3].map(i=>dir=='l'?r*4+i:dir=='r'?r*4+3-i:dir=='u'?i*4+r:(3-i)*4+r);
+ let vals=idx.map(i=>a[i]).filter(v=>v);for(let i=0;i<vals.length-1;i++)if(vals[i]==vals[i+1]){vals[i]*=2;score+=vals[i];vals.splice(i+1,1)}
+ while(vals.length<4)vals.push(0);idx.forEach((j,i)=>{if(a[j]!=vals[i])changed=true;a[j]=vals[i]})}
+ if(changed){add();draw()}}
+addEventListener('keydown',e=>{let m={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d'}[e.key];if(m)move(m)});init()</script>

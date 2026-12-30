@@ -1,9 +1,33 @@
 # 2048 Game
-Browser implementation of 2048 puzzle. Combine tiles to reach 2048.
-Stack: JavaScript/HTML/CSS. Run: open index.html.
-Author: Spurthik Gurram · https://spurthik.onrender.com/
+
+Browser 2048 puzzle with advanced scoring.
+
+![Status](https://img.shields.io/badge/status-live-brightgreen)
+![Author](https://img.shields.io/badge/author-Spurthik%20Gurram-blue)
+
+## Live demo
+See portfolio: https://spurthik.onrender.com/
 
 ## Features
-- Original game + upgraded.html: score, best score (localStorage), undo, WASD/arrows
-## Run
-Open index.html or upgraded.html
+- Score + best score (localStorage)
+- Undo move
+- Arrow keys / WASD
+- Dark professional UI
+
+## Tech stack
+JavaScript · HTML · CSS
+
+## How to run
+Open `upgraded.html` or live GitHub Pages link.
+
+## Project structure
+- Original implementation preserved
+- `upgraded.html` / helper module: advanced version with new features
+- `README.md`: this documentation
+
+## Limitations
+Single-player, browser storage only.
+
+## Author
+Spurthik Gurram — Data Analytics & Automation, PwC India.
+Portfolio: https://spurthik.onrender.com/ · GitHub: https://github.com/spurtik0708

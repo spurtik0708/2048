@@ -6,13 +6,16 @@ Browser 2048 puzzle with advanced scoring.
 ![Author](https://img.shields.io/badge/author-Spurthik%20Gurram-blue)
 
 ## Live demo
-See portfolio: https://spurthik.onrender.com/
+Live: https://spurtik0708.github.io/2048/upgraded.html
+Portfolio: https://spurthik.onrender.com/
 
 ## Features
 - Score + best score (localStorage)
 - Undo move
 - Arrow keys / WASD
-- Dark professional UI
+- Professional dark UI with coloured tiles
+- Touch swipe + on-screen controls
+- Moves, highest tile, win/game-over states
 
 ## Tech stack
 JavaScript · HTML · CSS

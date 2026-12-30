@@ -1,13 +1,59 @@
-<!doctype html><title>2048 Advanced</title><style>body{font-family:Inter,system-ui;text-align:center;background:radial-gradient(700px 400px at 50% 0,#f59e0b33,transparent),#0f172a;color:#fff;min-height:100vh;margin:0;padding:32px}button{background:#f59e0b;border:0;padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer}#g{display:grid;grid-template-columns:repeat(4,80px);gap:8px;justify-content:center}.c{height:80px;background:#1e293b;color:#fbbf24;box-shadow:0 8px 24px #0006;display:grid;place-items:center;font-size:28px;font-weight:800;border-radius:8px}</style>
-<h1>2048 Advanced</h1><p>Score <b id=s>0</b> · Best <b id=b>0</b></p><button onclick="init()">New</button> <button onclick="undo()">Undo</button><div id=g></div><p>Arrow keys / WASD</p>
-<script>let a,score,prev,ps;const B=()=>document.getElementById('b').textContent=localStorage.best2048||0;
-function init(){a=Array(16).fill(0);score=0;add();add();draw();B()}
-function add(){let e=a.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)a[e[Math.random()*e.length|0]]=Math.random()<.9?2:4}
-function draw(){g.innerHTML=a.map(v=>`<div class=c>${v||''}</div>`).join('');s.textContent=score;if(score>(localStorage.best2048||0)){localStorage.best2048=score;B()}}
-function undo(){if(prev){a=prev;score=ps;draw()}}
-function move(dir){prev=[...a];ps=score;let changed=false;
- for(let r=0;r<4;r++){let idx=[0,1,2,3].map(i=>dir=='l'?r*4+i:dir=='r'?r*4+3-i:dir=='u'?i*4+r:(3-i)*4+r);
- let vals=idx.map(i=>a[i]).filter(v=>v);for(let i=0;i<vals.length-1;i++)if(vals[i]==vals[i+1]){vals[i]*=2;score+=vals[i];vals.splice(i+1,1)}
- while(vals.length<4)vals.push(0);idx.forEach((j,i)=>{if(a[j]!=vals[i])changed=true;a[j]=vals[i]})}
- if(changed){add();draw()}}
-addEventListener('keydown',e=>{let m={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d'}[e.key];if(m)move(m)});init()</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2048 — Professional Edition</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 15% 0,#f59e0b33,transparent),radial-gradient(700px 500px at 90% 20%,#7c3aed33,transparent),#070b14;color:#f8fafc;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:28px 20px 48px}.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.badge{display:inline-block;background:#f59e0b;color:#111827;font-weight:900;padding:6px 14px;border-radius:999px;letter-spacing:.12em;font-size:12px}
+h1{font-size:clamp(64px,12vw,118px);line-height:.9;margin:14px 0 8px;letter-spacing:-.06em}h1 span{color:#fbbf24}
+.sub{color:#cbd5e1;font-size:18px;max-width:520px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}
+.stat,.panel{background:linear-gradient(160deg,#141b31,#0d1426);border:1px solid #26335c;border-radius:20px;padding:18px;box-shadow:0 18px 45px #0007}
+.stat b{font-size:32px;display:block}.stat span{color:#94a3b8;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:800}
+.layout{display:grid;grid-template-columns:minmax(320px,520px) 1fr;gap:20px;align-items:start}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#111827;border:1px solid #334155;padding:14px;border-radius:26px;box-shadow:0 24px 60px #0009;touch-action:none}
+.tile{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-weight:950;font-size:clamp(24px,6vw,42px);background:#1e293b;color:#e2e8f0;transition:transform .15s,background .15s}
+.tile.pop{animation:pop .18s ease}@keyframes pop{50%{transform:scale(1.08)}}
+.v2{background:#334155}.v4{background:#475569}.v8{background:#b45309}.v16{background:#c2410c}.v32{background:#be123c}.v64{background:#a21caf}.v128{background:#7c3aed}.v256{background:#2563eb}.v512{background:#0891b2}.v1024{background:#059669}.v2048{background:linear-gradient(135deg,#f59e0b,#facc15);color:#111827;box-shadow:0 0 34px #f59e0b88}
+button{background:#f59e0b;color:#111827;border:0;padding:13px 20px;border-radius:999px;font-weight:900;cursor:pointer;margin:4px}button.secondary{background:#1e293b;color:#fff;border:1px solid #334155}
+.controls{display:grid;grid-template-columns:repeat(3,64px);justify-content:center;gap:8px;margin-top:16px}.controls button{padding:16px 0;font-size:20px}
+#msg{min-height:28px;color:#fbbf24;font-weight:800}.hint{color:#94a3b8;line-height:1.7}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main class="wrap">
+<div class="top"><div><span class="badge">PUZZLE GAME</span><h1>20<span>48</span></h1>
+<p class="sub">Slide, merge and chase the golden 2048 tile. Keyboard, swipe or on-screen controls.</p></div>
+<div><button id="newBtn">New Game</button><button class="secondary" id="undoBtn">Undo</button></div></div>
+<section class="stats">
+<div class="stat"><b id="score">0</b><span>Score</span></div>
+<div class="stat"><b id="best">0</b><span>Best</span></div>
+<div class="stat"><b id="moves">0</b><span>Moves</span></div>
+<div class="stat"><b id="highest">2</b><span>Highest tile</span></div></section>
+<div class="layout"><section><div id="board" aria-label="2048 board"></div>
+<div class="controls"><span></span><button data-dir="u">↑</button><span></span>
+<button data-dir="l">←</button><button data-dir="d">↓</button><button data-dir="r">→</button></div></section>
+<aside class="panel"><h2>How to play</h2><p class="hint">Use arrow keys, WASD, swipe, or the control pad. Matching tiles merge into one. Reach <b>2048</b> to win — then keep going for a higher score.</p>
+<p id="msg"></p><h3>Pro tips</h3><p class="hint">Keep your highest tile in a corner. Build descending rows. Avoid filling the board with small scattered tiles.</p></aside></div>
+</main><script>
+let a=[],score=0,moves=0,prev=null,prevScore=0,prevMoves=0,won=false;
+const $=id=>document.getElementById(id);
+function addTile(){let e=a.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)a[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4}
+function init(){a=Array(16).fill(0);score=0;moves=0;prev=null;won=false;addTile();addTile();draw()}
+function draw(){$('board').innerHTML=a.map(v=>`<div class="tile ${v?'v'+Math.min(v,2048)+' pop':''}">${v||''}</div>`).join('');
+$('score').textContent=score;$('moves').textContent=moves;$('highest').textContent=Math.max(...a);
+let best=Math.max(score,+(localStorage.best2048||0));localStorage.best2048=best;$('best').textContent=best;
+if(!won&&a.includes(2048)){won=true;$('msg').textContent='🎉 You reached 2048! Keep going.'}
+else if(gameOver())$('msg').textContent='Game over — start a new game or undo.';else if(!won)$('msg').textContent=''}
+function gameOver(){if(a.includes(0))return false;for(let r=0;r<4;r++)for(let c=0;c<4;c++){let v=a[r*4+c];if(c<3&&v===a[r*4+c+1])return false;if(r<3&&v===a[(r+1)*4+c])return false}return true}
+function move(dir){let before=[...a],bs=score,bm=moves,changed=false;
+for(let r=0;r<4;r++){let idx=[0,1,2,3].map(i=>dir==='l'?r*4+i:dir==='r'?r*4+3-i:dir==='u'?i*4+r:(3-i)*4+r);
+let vals=idx.map(i=>a[i]).filter(Boolean);for(let i=0;i<vals.length-1;i++)if(vals[i]===vals[i+1]){vals[i]*=2;score+=vals[i];vals.splice(i+1,1)}
+while(vals.length<4)vals.push(0);idx.forEach((j,i)=>{if(a[j]!==vals[i])changed=true;a[j]=vals[i]})}
+if(changed){prev=before;prevScore=bs;prevMoves=bm;moves++;addTile();draw()}else{score=bs}}
+function undo(){if(prev){a=prev;score=prevScore;moves=prevMoves;prev=null;draw()}}
+$('newBtn').addEventListener('click',init);$('undoBtn').addEventListener('click',undo);
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.dir)));
+addEventListener('keydown',e=>{let m={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d',A:'l',D:'r',W:'u',S:'d'}[e.key];if(m){e.preventDefault();move(m)}});
+let tx=0,ty=0;const board=$('board');
+board.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+board.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))},{passive:true});
+init();
+</script></body></html>
